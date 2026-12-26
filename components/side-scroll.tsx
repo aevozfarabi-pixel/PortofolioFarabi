@@ -85,7 +85,7 @@ export default function SideScroll({
       >
         <motion.div
           ref={row}
-          className={cn("w-max shrink-0 px-6 sm:px-16", className)}
+          className={cn("w-max shrink-0 px-6 sm:px-16", pinned && "will-change-transform", className)}
           style={{ x: pinned ? x : 0 }}
         >
           {children}

@@ -62,7 +62,7 @@ export default function PhotoWall({
               }}
             >
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={photo.src} alt="" className="size-full rounded-[4px]" />
+              <img src={photo.src} alt="" decoding="async" className="size-full rounded-[4px]" />
             </button>
           </div>
         );
