@@ -5,6 +5,7 @@ import { useState } from "react";
 import LenticularCard from "@/components/kokonutui/lenticular-card";
 import Lightbox from "@/components/lightbox";
 import { usePreview } from "@/components/preview";
+import PhotoWall from "@/components/photo-wall";
 import SideScroll from "@/components/side-scroll";
 import { type Series, series } from "@/lib/series";
 
@@ -16,10 +17,16 @@ const coverFrames = ({ photos: [cover, second, third] }: Series) =>
     title: "",
   }));
 
+// One photo from each series in turn, so the wall mixes subjects and colours.
+const interleave = (list: Series[]) =>
+  Array.from({ length: Math.max(...list.map((s) => s.photos.length)) }, (_, i) =>
+    list.flatMap((s) => s.photos[i] ?? [])
+  ).flat();
+
 export default function Home() {
   const { preview } = usePreview();
   const all = preview ? [preview, ...series] : series;
-  const photos = all.flatMap((s) => s.photos);
+  const photos = interleave(all);
   const [open, setOpen] = useState<number | null>(null);
 
   return (
@@ -27,25 +34,8 @@ export default function Home() {
       <h1 className="sr-only">Photography by Farabi</h1>
 
       {/* 1. Many tiny photos */}
-      <SideScroll className="grid h-[56svh] grid-flow-col grid-rows-3 items-center gap-3 sm:gap-5">
-        {photos.map((photo, i) => (
-          <button
-            key={photo.src}
-            type="button"
-            onClick={() => setOpen(i)}
-            aria-label={`Open ${photo.alt}`}
-            className="h-full cursor-pointer snap-start justify-self-center transition-transform duration-300 hover:scale-105"
-          >
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img
-              src={photo.src}
-              alt=""
-              width={photo.width}
-              height={photo.height}
-              className="h-full w-auto max-w-none rounded-md"
-            />
-          </button>
-        ))}
+      <SideScroll>
+        <PhotoWall photos={photos} onOpen={setOpen} />
       </SideScroll>
 
       {/* 2. Series covers, one large photo each */}

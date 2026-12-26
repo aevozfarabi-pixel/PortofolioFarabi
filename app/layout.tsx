@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import "@fontsource-variable/inter";
+import "@fontsource-variable/noto-sans-jp";
 import "./globals.css";
 import HalftoneBackground from "@/components/kokonutui/halftone-background";
 import { PreviewProvider } from "@/components/preview";

@@ -23,13 +23,14 @@ export default function Header() {
     <>
       <header className="pointer-events-none fixed inset-x-0 top-0 z-30 flex items-center justify-between p-4 sm:p-6">
         <GlassButton
-          className="pointer-events-auto text-lg font-semibold tracking-tight"
+          className="pointer-events-auto font-japanese text-base font-medium"
+          lang="ja"
           onClick={() => {
             if (pathname === "/") window.scrollTo(0, 0);
             else router.push("/");
           }}
         >
-          Farabi
+          ポートフォリオ
         </GlassButton>
         <GlassButton className="pointer-events-auto" onClick={toSeries}>
           <LayoutGrid aria-hidden className="size-[18px]" />
